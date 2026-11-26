@@ -1,0 +1,24 @@
+// =============================================================================
+// Portafolio — Pierre Orellana
+// Punto de entrada de los estilos. Orden: tokens → base → animaciones → componentes → secciones.
+// =============================================================================
+
+@use 'base';
+@use 'animations/keyframes';
+
+@use 'components/buttons';
+@use 'components/chips';
+@use 'components/cards';
+@use 'components/mockups';
+@use 'components/navigation';
+@use 'components/gallery';
+@use 'components/modals';
+
+@use 'sections/section';
+@use 'sections/hero';
+@use 'sections/projects';
+@use 'sections/experience';
+@use 'sections/skills';
+@use 'sections/about';
+@use 'sections/contact';
+@use 'sections/project-detail';

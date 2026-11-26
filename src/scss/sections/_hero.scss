@@ -1,0 +1,354 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Hero: nombre gigante, escenario 3D con teléfono, rotador de tecnologías, CTAs y cifras.
+// =============================================================================
+
+.hero {
+  @include grid-12;
+  padding: clamp(48px, 8vh, 96px) 0 0;
+  align-items: center;
+
+  &__intro {
+    grid-column: 1 / span 7;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__visual {
+    grid-column: 8 / span 5;
+  }
+
+  // «MOBILE DEVELOPER & Software Engineer»
+  &__role {
+    display: flex;
+    gap: 10px 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0 0 28px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  &__role-code {
+    color: var(--champagne);
+    min-width: 16.5ch;
+    white-space: pre;
+  }
+
+  &__role-amp {
+    color: var(--sage);
+  }
+
+  &__role-eng {
+    color: var(--muted);
+    animation: fadeIn 0.8s 0.9s both;
+  }
+
+  &__name {
+    font-size: clamp(84px, 13vw, 200px);
+    margin: 0;
+  }
+
+  // Cada línea es una máscara; el texto interior sube con `rise`.
+  &__line {
+    display: block;
+    overflow: hidden;
+    padding: 0.02em 0 0.03em;
+
+    > span {
+      display: block;
+      animation: rise 1.15s var(--ease) both;
+    }
+
+    & + & > span {
+      animation-delay: 0.12s;
+    }
+  }
+
+  &__name .outline {
+    transition: color 0.6s var(--ease);
+  }
+
+  &__name:hover .outline {
+    color: var(--pearl);
+  }
+
+  // Bloque inferior: presentación, CTAs y cifras
+  &__bottom {
+    grid-column: 1 / -1;
+    @include grid-12;
+    row-gap: 32px;
+    margin-top: 40px;
+    align-items: end;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+    animation: fadeIn 1s 0.7s both;
+  }
+
+  &__lede {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+    font-size: clamp(18px, 1.55vw, 21px);
+    line-height: 1.55;
+    font-weight: 300;
+    margin: 0;
+    color: var(--pearl);
+  }
+
+  &__actions {
+    grid-column: 1 / span 7;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    margin-top: -6px;
+  }
+
+  &__stats {
+    grid-column: 8 / span 5;
+    grid-row: 1 / span 2;
+    align-self: end;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @include below(lg) {
+    &__intro,
+    &__visual {
+      grid-column: 1 / -1;
+    }
+
+    &__visual {
+      margin-top: 24px;
+    }
+
+    &__lede {
+      grid-column: 1 / -1;
+    }
+
+    &__actions {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    &__stats {
+      grid-column: 1 / -1;
+      grid-row: 3;
+    }
+  }
+
+  @include below(md) {
+    padding-top: 44px;
+
+    &__name {
+      font-size: 21.5vw;
+    }
+
+    &__role {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      margin-bottom: 20px;
+    }
+
+    &__actions,
+    &__stats {
+      grid-column: 1 / -1;
+    }
+
+    &__actions .btn {
+      flex: 1 1 140px;
+      justify-content: center;
+    }
+
+    &__actions .text-link {
+      flex: 1 1 100%;
+      justify-content: center;
+      margin-left: 0;
+    }
+  }
+}
+
+/// Palabra rotatoria dentro del párrafo (ancho y desplazamiento animados desde JS).
+.rotator {
+  display: inline-block;
+  height: 1.55em;
+  overflow: hidden;
+  vertical-align: bottom;
+  transition: width 0.6s var(--ease);
+
+  &__track {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.8s var(--ease);
+  }
+
+  &__word {
+    display: block;
+    width: max-content;
+    height: 1.55em;
+    font-weight: 500;
+    color: var(--champagne);
+    white-space: nowrap;
+  }
+}
+
+.stat {
+  b {
+    font-family: $font-display-alt;
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1;
+    display: block;
+    font-variant-numeric: tabular-nums;
+
+    @include below(md) {
+      font-size: 38px;
+    }
+  }
+
+  span {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+    display: block;
+    margin-top: 8px;
+  }
+}
+
+// ---------- Escenario 3D ----------
+.stage {
+  position: relative;
+  height: clamp(460px, 46vw, 600px);
+  perspective: 1300px;
+  display: grid;
+  place-items: center;
+  animation: fadeIn 1.2s 0.35s both;
+
+  &__plate {
+    position: absolute;
+    width: 74%;
+    aspect-ratio: 1 / 1.12;
+    border-radius: 36px;
+    background: var(--forest);
+    transform: rotate(-7deg);
+    box-shadow: inset 0 0 0 1px alpha($color-pearl, 0.06);
+
+    &--outline {
+      background: none;
+      box-shadow: none;
+      border: 1px solid alpha($color-champagne, 0.35);
+      transform: rotate(5deg) translate(14px, 10px);
+    }
+  }
+
+  &__shadow {
+    position: absolute;
+    bottom: 6%;
+    width: 46%;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    filter: blur(18px);
+  }
+
+  // Inclinación con el puntero (valor dinámico desde JS)
+  &__tilt {
+    position: relative;
+    width: min(250px, 60%);
+    transform-style: preserve-3d;
+    transition: transform 0.6s var(--ease);
+  }
+
+  &__float {
+    animation: float 8s ease-in-out infinite;
+    transform-style: preserve-3d;
+  }
+
+  @include below(md) {
+    height: 400px;
+
+    &__tilt {
+      width: 190px;
+    }
+  }
+}
+
+/// Etiquetas flotantes alrededor del teléfono (profundidad con translateZ).
+.floating-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--carbon);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pearl);
+  white-space: nowrap;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+
+  i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--champagne);
+  }
+
+  &--1 {
+    top: 32%;
+    left: -26%;
+    transform: translateZ(90px);
+  }
+
+  &--2 {
+    top: 46%;
+    right: -30%;
+    transform: translateZ(130px);
+  }
+
+  &--3 {
+    bottom: 12%;
+    left: -18%;
+    transform: translateZ(60px);
+  }
+
+  @include below(md) {
+    &--1 {
+      left: -34%;
+    }
+
+    &--2 {
+      right: -36%;
+    }
+
+    &--3 {
+      left: -26%;
+    }
+  }
+
+  @include below(sm) {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 11px;
+
+    &--1 {
+      left: 0;
+    }
+
+    &--2 {
+      right: 0;
+    }
+
+    &--3 {
+      left: 2%;
+    }
+  }
+}

@@ -1,0 +1,132 @@
+// =============================================================================
+// Keyframes — nombres y valores idénticos a los del prototipo.
+// Se declaran en un único lugar; los componentes los referencian por nombre.
+// =============================================================================
+
+/// Punto de disponibilidad (anillo que respira).
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 7px rgba(141, 181, 154, 0.04);
+  }
+}
+
+/// Entrada de las líneas del nombre (máscara que sube).
+@keyframes rise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/// Aparición con ligero desplazamiento (rol, escenario, bloque inferior del hero).
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/// Flotación continua del teléfono del hero.
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/// Entrada de tarjetas de proyecto.
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+  }
+}
+
+/// Entrada de las fichas del Stack. `chipIn2` es idéntica: alternar el nombre de la
+/// animación entre pestañas hace que se reinicie al cambiar de grupo.
+@keyframes chipIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+  }
+}
+
+@keyframes chipIn2 {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+  }
+}
+
+/// Entrada del dock (escritorio y móvil).
+@keyframes dockIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 24px);
+  }
+}
+
+@keyframes dockInM {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/// Overlay del detalle de proyecto.
+@keyframes ovIn {
+  from {
+    background: rgba(8, 8, 8, 0);
+  }
+}
+
+@keyframes ovOut {
+  to {
+    background: rgba(8, 8, 8, 0);
+  }
+}
+
+/// Hoja (sheet) del detalle.
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(80px) rotateX(7deg) scale(0.96);
+  }
+}
+
+@keyframes sheetOut {
+  to {
+    opacity: 0;
+    transform: translateY(60px) scale(0.97);
+  }
+}
+
+/// Cambio de contenido al navegar entre proyectos. `swapIn2` es idéntica; se alterna para reiniciar.
+@keyframes swapIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes swapIn2 {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/// Entrada de las galerías (usa `translate` individual para componerse con rotateY).
+@keyframes galIn {
+  from {
+    opacity: 0;
+    translate: 0 80px;
+  }
+}

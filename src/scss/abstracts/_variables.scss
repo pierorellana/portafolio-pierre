@@ -1,0 +1,50 @@
+@use 'sass:color';
+
+// =============================================================================
+// Design tokens — valores extraídos 1:1 del prototipo.
+// Los colores y la curva de easing también se exponen como CSS Custom Properties
+// (ver base/_global.scss) para poder usarlos en componentes y estilos dinámicos.
+// =============================================================================
+
+// Paleta
+$color-bg: #151515;
+$color-pearl: #ece6dc;
+$color-forest: #283b32;
+$color-sage: #40584a;
+$color-carbon: #222321;
+$color-champagne: #bda989;
+$color-muted: #a39e95;
+$color-mint: #8db59a; // indicador de disponibilidad (punto pulsante)
+
+// Superficies de dispositivos (mockups)
+$color-device: #0f0f0e;
+$color-device-bezel: #1e1f1d;
+$color-device-browser: #1a1b19;
+$color-device-dot: #2a2b29;
+
+// Tipografía
+$font-display: (Anton, Impact, sans-serif);
+$font-display-alt: (Anton, sans-serif);
+$font-body: (Poppins, system-ui, sans-serif);
+$font-body-plain: (Poppins, sans-serif); // usada por etiquetas pequeñas del prototipo
+
+// Movimiento
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+// Layout
+$container-max: 1320px;
+$grid-columns: 12;
+
+// Capas (z-index)
+$z-grain: 1;
+$z-content: 2;
+$z-dock: 40;
+$z-overlay: 60;
+
+/// Devuelve el color con la opacidad indicada (equivale a rgba(r,g,b,a) del prototipo).
+@function alpha($color, $amount) {
+  @return color.change($color, $alpha: $amount);
+}
+
+// Opacidades de uso frecuente sobre el color «pearl»
+$line: alpha($color-pearl, 0.12);

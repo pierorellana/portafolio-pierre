@@ -1,0 +1,20 @@
+// Reset mínimo — idéntico al del prototipo.
+html,
+body {
+  margin: 0;
+  background: #151515;
+  color: #ece6dc;
+}
+
+html {
+  scroll-behavior: smooth;
+  // Reserva el hueco de la barra de scroll para que bloquear el scroll (detalle abierto)
+  // no desplace el layout.
+  scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

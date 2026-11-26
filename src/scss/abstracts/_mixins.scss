@@ -1,0 +1,70 @@
+@use 'sass:map';
+@use 'breakpoints' as bp;
+@use 'variables' as v;
+
+/// Aplica estilos a partir del ancho máximo indicado: lg (1080px), md (720px) o sm (420px).
+@mixin below($name) {
+  @media (max-width: map.get(bp.$breakpoints, $name)) {
+    @content;
+  }
+}
+
+/// Dispositivos con puntero real (mouse/trackpad) — reglas :hover de ampliación.
+@mixin hover-capable {
+  @media (hover: hover) {
+    @content;
+  }
+}
+
+/// Dispositivos táctiles sin hover.
+@mixin hover-none {
+  @media (hover: none) {
+    @content;
+  }
+}
+
+/// Usuarios que prefieren menos movimiento.
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+/// Texto de contorno que se rellena de izquierda a derecha al pasar el puntero
+/// (títulos de tarjetas, «siguiente proyecto»). Requiere que el padre dispare `.is-filled`
+/// mediante :hover/:focus-visible — se aplica en cada componente.
+@mixin stroke-fill($stroke-width, $color, $duration: 0.7s) {
+  color: transparent;
+  -webkit-text-stroke: $stroke-width $color;
+  background: linear-gradient($color, $color) left / 0% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-size $duration v.$ease;
+}
+
+@mixin stroke-filled {
+  background-size: 100% 100%;
+}
+
+/// Reset de botón nativo.
+@mixin button-reset {
+  appearance: none;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/// Grid de 12 columnas.
+@mixin grid-12($column-gap: 24px) {
+  display: grid;
+  grid-template-columns: repeat(v.$grid-columns, minmax(0, 1fr));
+  column-gap: $column-gap;
+}
+
+/// Oculta la barra de scroll conservando el desplazamiento.
+@mixin hide-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

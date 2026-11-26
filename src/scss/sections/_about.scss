@@ -1,0 +1,180 @@
+@use '../abstracts' as *;
+
+// Sección «Sobre mí»: retrato, texto destacado, sectores y principios.
+
+.about {
+  @include grid-12;
+  gap: 24px;
+  align-items: start;
+
+  &__photo {
+    grid-column: 1 / span 4;
+    aspect-ratio: 4 / 5;
+    border-radius: 26px;
+    background: var(--carbon);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0;
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+      filter: saturate(0.9);
+      transition: transform 1.2s var(--ease);
+    }
+
+    &:hover img {
+      transform: scale(1.03);
+    }
+
+    // Degradado inferior para legibilidad del pie
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 38%;
+      background: linear-gradient(to top, rgba(21, 21, 21, 0.82), rgba(21, 21, 21, 0));
+      pointer-events: none;
+    }
+
+    figcaption {
+      position: relative;
+      z-index: 1;
+      margin: auto 22px 20px;
+      font-size: 13px;
+      color: alpha($color-pearl, 0.72);
+
+      b {
+        display: block;
+        color: var(--pearl);
+        font-weight: 500;
+        font-size: 15px;
+      }
+    }
+  }
+
+  &__text {
+    grid-column: 6 / span 7;
+  }
+
+  &__lead {
+    font-size: clamp(23px, 2.4vw, 32px);
+    line-height: 1.4;
+    font-weight: 300;
+    margin: 0;
+  }
+
+  &__body {
+    font-size: 16px;
+    color: var(--muted);
+    margin: 22px 0 0;
+    max-width: 640px;
+  }
+
+  @include below(lg) {
+    &__photo {
+      grid-column: 1 / span 5;
+    }
+
+    &__text {
+      grid-column: 6 / span 7;
+    }
+  }
+
+  @include below(md) {
+    &__photo {
+      grid-column: 1 / -1;
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    &__text {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+/// Subrayado «marcador» que se dibuja al entrar la sección.
+.highlight {
+  color: inherit;
+  background: linear-gradient(var(--sage), var(--sage)) no-repeat 0 88% / 0% 42%;
+  transition: background-size 1.3s var(--ease) 0.5s;
+  padding: 0 2px;
+
+  &--late {
+    transition-delay: 0.9s;
+  }
+}
+
+.is-visible .highlight {
+  background-size: 100% 42%;
+}
+
+.sectors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+
+  span {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+  }
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+
+  @include below(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.principle {
+  background: var(--carbon);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px;
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.3s;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: alpha($color-pearl, 0.24);
+  }
+
+  small {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--champagne);
+  }
+
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 10px 0 6px;
+  }
+
+  p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+  }
+}

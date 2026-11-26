@@ -1,0 +1,103 @@
+@use '../abstracts' as *;
+
+// Etiquetas: tags de tarjetas, píldoras, chips del detalle e insignias.
+
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/// Etiqueta de tarjeta destacada (usa --ink de la tarjeta).
+.tag {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  white-space: nowrap;
+
+  &--solid {
+    background: var(--ink);
+    color: var(--surf);
+    border-color: transparent;
+  }
+}
+
+/// Etiquetas de tarjetas compactas.
+.mini-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.mini-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--pearl);
+  background: alpha($color-pearl, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(21, 21, 21, 0.4);
+  color: var(--pearl);
+}
+
+/// Píldora de tecnología en la experiencia.
+.pill {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--pearl);
+}
+
+/// Chips del detalle de proyecto.
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  &--accent .chip {
+    background: var(--forest);
+    border-color: var(--sage);
+  }
+
+  &--spaced {
+    margin-top: 16px;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 13px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--pearl);
+  background: alpha($color-pearl, 0.04);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  white-space: nowrap;
+}

@@ -1,0 +1,18 @@
+@use '../abstracts' as *;
+
+// Utilidades tipográficas del prototipo.
+
+/// Titulares en Anton, mayúsculas y interlineado compacto.
+.display {
+  font-family: $font-display;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.88;
+}
+
+/// Texto de solo contorno.
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--pearl);
+}

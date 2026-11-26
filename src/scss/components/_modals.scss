@@ -1,0 +1,90 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Detalle de proyecto: overlay + hoja (sheet) + barra superior fija.
+// El overlay recibe `.is-closing` mientras se reproduce la animación de salida.
+// La hoja define los colores del proyecto: --surf, --scr, --ink, --fit, --nfit.
+// =============================================================================
+
+/// Bloquea el scroll de la página mientras el detalle está abierto (el hueco de la barra se conserva con scrollbar-gutter).
+html.is-scroll-locked {
+  overflow: hidden;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-overlay;
+  background: rgba(8, 8, 8, 0.62);
+  perspective: 1600px;
+  animation: ovIn 0.45s ease both;
+
+  &.is-closing {
+    animation: ovOut 0.32s ease both;
+  }
+}
+
+.sheet {
+  position: absolute;
+  inset: 14px 14px 0;
+  border-radius: 30px 30px 0 0;
+  background: var(--bg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  transform-origin: 50% 0;
+  animation: sheetIn 0.8s var(--ease) both;
+
+  .is-closing & {
+    animation: sheetOut 0.32s ease-in both;
+  }
+
+  @include below(md) {
+    inset: 8px 0 0;
+    border-radius: 22px 22px 0 0;
+  }
+}
+
+/// Contenido de la hoja. Al navegar entre proyectos se alterna `--alt` para reiniciar la animación.
+.sheet__content {
+  animation: swapIn 0.6s var(--ease) both;
+
+  &--alt {
+    animation-name: swapIn2;
+  }
+}
+
+.detail-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px clamp(16px, 3vw, 28px);
+  background: rgba(21, 21, 21, 0.86);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+
+  &__nav {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__position {
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @include below(md) {
+    .icon-btn__label {
+      display: none;
+    }
+  }
+}

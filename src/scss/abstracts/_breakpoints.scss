@@ -1,0 +1,10 @@
+// Breakpoints originales del prototipo (max-width).
+$bp-lg: 1080px;
+$bp-md: 720px;
+$bp-sm: 420px;
+
+$breakpoints: (
+  'lg': $bp-lg,
+  'md': $bp-md,
+  'sm': $bp-sm
+);

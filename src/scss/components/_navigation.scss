@@ -1,0 +1,189 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Navegación: cabecera con monograma y dock flotante.
+// =============================================================================
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 28px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--pearl);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 10px;
+
+  &__mark {
+    font-family: $font-display-alt;
+    font-weight: 400;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    transition:
+      background 0.3s,
+      border-color 0.3s;
+  }
+
+  &:hover &__mark {
+    background: var(--forest);
+    border-color: var(--sage);
+  }
+}
+
+/// Indicador de disponibilidad con anillo pulsante. Presente en el CSS del prototipo
+/// (keyframes `pulse`) aunque su marcador no se renderiza en la versión final.
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $color-mint;
+  box-shadow: 0 0 0 4px rgba(141, 181, 154, 0.16);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+
+// ---------- Dock flotante ----------
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: $z-dock;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 6px;
+  background: alpha($color-carbon, 0.84);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid alpha($color-pearl, 0.1);
+  border-radius: 20px;
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 alpha($color-pearl, 0.06);
+  animation: dockIn 0.9s 1.1s var(--ease) both;
+
+  &__item {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    text-decoration: none;
+    transition:
+      transform 0.4s var(--ease),
+      color 0.2s,
+      background 0.2s;
+    transform-origin: 50% 100%;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    &.is-active {
+      color: var(--pearl);
+      background: alpha($color-pearl, 0.07);
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 4px;
+        left: 50%;
+        width: 4px;
+        height: 4px;
+        margin-left: -2px;
+        border-radius: 50%;
+        background: var(--champagne);
+      }
+    }
+
+    &:focus-visible .dock__tip {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  &__tip {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translate(-50%, 4px);
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--pearl);
+    color: var(--bg);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.2s,
+      transform 0.25s var(--ease);
+  }
+
+  &__sep {
+    width: 1px;
+    height: 28px;
+    background: var(--line);
+    margin: 0 4px;
+    align-self: center;
+  }
+
+  // Efecto «lupa» solo con puntero real
+  @include hover-capable {
+    &__item:hover {
+      transform: scale(1.24) translateY(-5px);
+      color: var(--pearl);
+    }
+
+    &__item:hover + &__item,
+    &__item:has(+ &__item:hover) {
+      transform: scale(1.09) translateY(-2px);
+    }
+
+    &__item:hover &__tip {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  @include below(md) {
+    left: 12px;
+    right: 12px;
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: none;
+    justify-content: space-between;
+    animation-name: dockInM;
+
+    &__item {
+      flex: 1;
+      width: auto;
+      height: 48px;
+    }
+
+    &__sep,
+    &__tip {
+      display: none;
+    }
+  }
+}

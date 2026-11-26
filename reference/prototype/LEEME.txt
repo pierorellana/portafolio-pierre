@@ -1,0 +1,17 @@
+Portafolio — Pierre Orellana
+============================
+
+Abrir: doble clic en index.html (funciona sin conexión).
+Publicar: sube esta carpeta tal cual a cualquier hosting estático
+(Netlify, Vercel, GitHub Pages, Cloudflare Pages, un servidor propio).
+
+Contenido
+- index.html ............ página y componentes (Main + Phone)
+- assets/js/runtime.js .. motor de plantillas y reconciliación del DOM
+- assets/fonts/ ......... Anton 400 y Poppins 300/400/500/600 (woff2, latin + latin-ext)
+- assets/img/ ........... 42 capturas anonimizadas y la foto de "Sobre mí" (webp)
+
+Todo es local: no depende de Google Fonts ni de servidores externos.
+Los únicos enlaces externos son LinkedIn y GitHub.
+
+Pendiente: el enlace de descarga del CV (Contacto) sigue marcado como pendiente.

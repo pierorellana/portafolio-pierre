@@ -1,0 +1,218 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Mockups de dispositivos.
+//
+// .phone — teléfono reutilizable (hero, tarjetas, galerías). Todo se dimensiona con
+//          unidades de contenedor (cqw) para escalar con su ancho. Los colores llegan como
+//          Custom Properties: --phone-accent, --phone-screen, --phone-ink (valores por defecto
+//          = los del hero).
+// .tablet — tablet horizontal (Control de Acceso Vehicular).
+// =============================================================================
+
+.phone {
+  --phone-accent: #{$color-champagne};
+  --phone-screen: #1b2620;
+  --phone-ink: #{$color-pearl};
+
+  display: block;
+  width: 100%;
+  aspect-ratio: 260 / 540;
+  container-type: inline-size;
+  position: relative;
+  font-family: $font-body;
+  color: var(--phone-ink);
+
+  &__body {
+    position: absolute;
+    inset: 0;
+    border-radius: 16cqw;
+    background: $color-device;
+    padding: 3.2cqw;
+    box-shadow:
+      0 0 0 1px alpha($color-pearl, 0.12),
+      inset 0 0 0 1.1cqw $color-device-bezel,
+      0 40px 80px -24px rgba(0, 0, 0, 0.65);
+  }
+
+  &__screen {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 13cqw;
+    overflow: hidden;
+    background: var(--phone-screen);
+  }
+
+  &__island {
+    position: absolute;
+    top: 3.4cqw;
+    left: 50%;
+    width: 30cqw;
+    height: 8.6cqw;
+    margin-left: -15cqw;
+    border-radius: 99px;
+    background: $color-device;
+    z-index: 3;
+  }
+
+  &__home {
+    position: absolute;
+    bottom: 2.4cqw;
+    left: 50%;
+    width: 34cqw;
+    height: 1.4cqw;
+    margin-left: -17cqw;
+    border-radius: 9px;
+    background: var(--phone-ink);
+    opacity: 0.4;
+    z-index: 3;
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  // Portada (cuando no hay captura)
+  &__ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--phone-accent);
+
+    &--lg {
+      right: -26cqw;
+      bottom: 20cqw;
+      width: 78cqw;
+      height: 78cqw;
+      opacity: 0.55;
+    }
+
+    &--sm {
+      right: -8cqw;
+      bottom: 38cqw;
+      width: 42cqw;
+      height: 42cqw;
+      opacity: 0.35;
+    }
+  }
+
+  &__cover {
+    position: absolute;
+    inset: 0;
+    padding: 22cqw 8cqw 10cqw;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__sub {
+    font-size: 3.6cqw;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+
+  &__title {
+    font-family: $font-display-alt;
+    font-size: 17cqw;
+    line-height: 0.92;
+    text-transform: uppercase;
+    margin-top: 3cqw;
+    overflow-wrap: anywhere;
+
+    &--md {
+      font-size: 14cqw;
+    }
+
+    &--sm {
+      font-size: 11cqw;
+    }
+  }
+
+  &__rule {
+    margin-top: 6cqw;
+    width: 14cqw;
+    height: 1.4cqw;
+    border-radius: 9px;
+    background: var(--phone-accent);
+  }
+
+  &__note {
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    height: 8cqw;
+    padding: 0 4cqw;
+    border-radius: 99px;
+    border: 1px solid var(--phone-ink);
+    font-size: 3.4cqw;
+    font-weight: 500;
+    opacity: 0.75;
+    white-space: nowrap;
+  }
+
+  // Marcador de posición (sin captura)
+  &__placeholder {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgba(128, 128, 128, 0.1) 0 1px,
+      transparent 1px 7cqw
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3cqw;
+    text-align: center;
+    padding: 10cqw;
+  }
+
+  &__label {
+    font-family: $font-display-alt;
+    font-size: 16cqw;
+    line-height: 1;
+    opacity: 0.9;
+  }
+}
+
+/// Tablet horizontal
+.tablet {
+  position: relative;
+  padding: 1.3%;
+  border-radius: clamp(12px, 1.6vw, 22px);
+  background: $color-device;
+  box-shadow:
+    0 0 0 1px alpha($color-pearl, 0.12),
+    inset 0 0 0 1px $color-device-bezel,
+    0 40px 80px -28px rgba(0, 0, 0, 0.7);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0.55%;
+    width: 5px;
+    height: 5px;
+    margin-top: -2.5px;
+    border-radius: 50%;
+    background: $color-device-dot;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: clamp(7px, 1vw, 13px);
+    background: #eceaf0;
+  }
+}

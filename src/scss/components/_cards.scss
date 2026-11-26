@@ -1,0 +1,518 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Tarjetas de proyecto: destacadas (project-card) y compactas (mini-card).
+// Cada tarjeta recibe sus colores como Custom Properties dinámicas:
+//   --surf (superficie) · --ink (tinta) · --scr (pantalla) · --fit · --d (retraso de entrada)
+// =============================================================================
+
+// ---------- Destacadas ----------
+.project-card {
+  @include button-reset;
+  container-type: inline-size;
+  text-align: left;
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  min-height: 610px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  perspective: 1100px;
+  color: var(--ink);
+  background: var(--surf);
+  transition:
+    transform 0.6s var(--ease),
+    box-shadow 0.6s var(--ease);
+  animation: cardIn 0.8s var(--ease) backwards;
+  animation-delay: calc(var(--d, 0) * 80ms);
+
+  &--wide {
+    grid-column: span 7;
+  }
+
+  &--narrow {
+    grid-column: span 5;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+  }
+
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 10px;
+    justify-content: space-between;
+    width: 100%;
+    gap: 12px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__number {
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+  }
+
+  &__category {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-top: 22px;
+    position: relative;
+    z-index: 2;
+  }
+
+  // El tamaño se ajusta al ancho de la tarjeta (container query) según la palabra más larga (--fit).
+  &__title {
+    @include stroke-fill(1.4px, var(--ink));
+    font-size: min(clamp(50px, 5.6vw, 88px), calc(100cqi / (var(--fit, 8) * 0.5)));
+    margin: 8px 0 12px;
+    position: relative;
+    z-index: 2;
+    overflow-wrap: normal;
+  }
+
+  &:hover &__title,
+  &:focus-visible &__title {
+    @include stroke-filled;
+  }
+
+  &__summary {
+    font-size: 15px;
+    max-width: 360px;
+    opacity: 0.86;
+    margin: 0;
+    line-height: 1.5;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__bottom {
+    margin-top: auto;
+    padding-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+    max-width: calc(100% - 250px);
+    position: relative;
+    z-index: 2;
+  }
+
+  &--narrow &__bottom {
+    max-width: calc(100% - 200px);
+  }
+
+  &--wide &__bottom {
+    max-width: max(190px, calc(100% - 430px));
+  }
+
+  &__open {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 10%, transparent);
+    transition: background 0.3s;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.35s var(--ease);
+    }
+  }
+
+  &:hover &__open svg {
+    transform: translateX(3px);
+  }
+
+  // Teléfonos decorativos (el principal y, en tarjetas anchas, uno secundario detrás)
+  &__phone {
+    position: absolute;
+    right: 34px;
+    bottom: -110px;
+    width: 230px;
+    transform: rotate(-6deg);
+    transform-origin: 50% 100%;
+    transition: transform 0.8s var(--ease);
+    z-index: 1;
+  }
+
+  &--narrow &__phone {
+    width: 190px;
+    right: 26px;
+    bottom: -130px;
+  }
+
+  &:hover &__phone {
+    transform: rotate(-2deg) translateY(-30px) rotateX(8deg);
+  }
+
+  &__phone-back {
+    position: absolute;
+    right: 230px;
+    bottom: -200px;
+    width: 190px;
+    transform: rotate(-14deg);
+    opacity: 0.9;
+    transition: transform 0.8s var(--ease);
+    z-index: 0;
+  }
+
+  &:hover &__phone-back {
+    transform: rotate(-10deg) translateY(-18px);
+  }
+
+  &--narrow &__phone-back {
+    display: none;
+  }
+
+  @include below(lg) {
+    &--wide,
+    &--narrow {
+      grid-column: span 6;
+    }
+
+    &--wide &__phone,
+    &--narrow &__phone {
+      width: clamp(160px, 19vw, 190px);
+      right: 20px;
+      bottom: -130px;
+    }
+
+    &--wide &__phone-back {
+      display: none;
+    }
+
+    &--wide &__bottom,
+    &--narrow &__bottom {
+      max-width: max(150px, calc(100% - 175px));
+    }
+  }
+
+  @include below(md) {
+    &--wide,
+    &--narrow {
+      grid-column: 1 / -1;
+      min-height: 0;
+      padding: 24px 24px 0;
+    }
+
+    &__top {
+      align-items: flex-start;
+    }
+
+    &__top .tags {
+      justify-content: flex-end;
+    }
+
+    &--wide &__bottom,
+    &--narrow &__bottom {
+      max-width: none;
+      margin-top: 0;
+      padding-top: 22px;
+    }
+
+    &__phone,
+    &--narrow &__phone,
+    &--wide &__phone {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      width: 178px;
+      align-self: center;
+      margin: 32px 0 -130px;
+      transform: rotate(-4deg);
+    }
+
+    &:hover &__phone {
+      transform: rotate(-2deg) translateY(-12px);
+    }
+  }
+}
+
+// Estado vacío del filtro «Web» (no hay destacados web).
+.empty-state {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 22px 26px;
+  border: 1px dashed var(--line);
+  border-radius: 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+// ---------- Compactas ----------
+.mini-card {
+  @include button-reset;
+  border: 1px solid var(--line);
+  text-align: left;
+  color: var(--pearl);
+  background: var(--carbon);
+  border-radius: 24px;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+  transition:
+    transform 0.5s var(--ease),
+    border-color 0.3s,
+    box-shadow 0.5s var(--ease);
+  animation: cardIn 0.7s var(--ease) backwards;
+  animation-delay: calc(var(--d, 0) * 50ms);
+
+  &--web {
+    grid-column: span 3;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: alpha($color-pearl, 0.24);
+    box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.8);
+  }
+
+  // Zona visual superior con el dispositivo
+  &__visual {
+    height: 176px;
+    background: var(--surf);
+    position: relative;
+    overflow: hidden;
+    color: var(--ink);
+    flex: none;
+  }
+
+  &__visual-label {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+    z-index: 3;
+  }
+
+  &__phone,
+  &__browser {
+    i {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      font-style: normal;
+      background: var(--scr);
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    small {
+      font-family: $font-body-plain;
+      font-size: 8px;
+      letter-spacing: 0.14em;
+      margin-top: 8px;
+      opacity: 0.7;
+    }
+  }
+
+  &__phone {
+    position: absolute;
+    left: 50%;
+    bottom: -74px;
+    width: 100px;
+    height: 204px;
+    margin-left: -50px;
+    border-radius: 22px;
+    background: $color-device;
+    padding: 5px;
+    box-shadow:
+      0 0 0 1px alpha($color-pearl, 0.12),
+      0 20px 40px -10px rgba(0, 0, 0, 0.55);
+    transition: transform 0.6s var(--ease);
+
+    i {
+      height: 100%;
+      border-radius: 17px;
+      padding: 28px 11px 0;
+      font-family: $font-display-alt;
+      font-size: 15px;
+      line-height: 0.95;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__shot {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 17px;
+  }
+
+  &:hover &__phone {
+    transform: translateY(-12px) rotate(-3deg);
+  }
+
+  &__browser {
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: -28px;
+    height: 148px;
+    border-radius: 12px 12px 0 0;
+    background: $color-device;
+    box-shadow:
+      0 0 0 1px alpha($color-pearl, 0.12),
+      0 20px 40px -10px rgba(0, 0, 0, 0.55);
+    transition: transform 0.6s var(--ease);
+
+    i {
+      margin: 0 6px;
+      height: calc(100% - 24px);
+      border-radius: 6px 6px 0 0;
+      padding: 18px 20px;
+      font-family: $font-display-alt;
+      font-size: 24px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+  }
+
+  &__browser-bar {
+    height: 24px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding: 0 11px;
+
+    span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: alpha($color-pearl, 0.25);
+    }
+  }
+
+  &__web-shot {
+    display: block;
+    margin: 0 6px;
+    width: calc(100% - 12px);
+    height: calc(100% - 24px);
+    object-fit: cover;
+    object-position: left top;
+    border-radius: 6px 6px 0 0;
+  }
+
+  &:hover &__browser {
+    transform: translateY(-10px);
+  }
+
+  // Tablet en horizontal (Control de Acceso Vehicular)
+  &__tablet {
+    position: absolute;
+    z-index: 1;
+    left: 16%;
+    right: 16%;
+    bottom: -40px;
+    padding: 6px;
+    border-radius: 14px;
+    background: $color-device;
+    box-shadow:
+      0 0 0 1px alpha($color-pearl, 0.12),
+      0 20px 40px -12px rgba(0, 0, 0, 0.6);
+    transform: rotate(-3deg);
+    transition: transform 0.6s var(--ease);
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 9px;
+    }
+  }
+
+  &:hover &__tablet {
+    transform: rotate(-1deg) translateY(-12px);
+  }
+
+  &__body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    width: 100%;
+  }
+
+  &__client {
+    font-size: 12px;
+    color: var(--champagne);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  &__name {
+    @include stroke-fill(1.1px, var(--pearl));
+    font-family: $font-display-alt;
+    font-size: 30px;
+    line-height: 0.98;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  &:hover &__name,
+  &:focus-visible &__name {
+    @include stroke-filled;
+  }
+
+  &__summary {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 4px 0 0;
+    line-height: 1.5;
+  }
+
+  &__footer {
+    margin-top: auto;
+    padding-top: 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    width: 100%;
+  }
+
+  @include below(lg) {
+    grid-column: span 3;
+  }
+
+  @include below(md) {
+    &,
+    &--web {
+      grid-column: 1 / -1;
+    }
+  }
+}

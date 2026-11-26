@@ -1,0 +1,128 @@
+@use '../abstracts' as *;
+
+// Botones, enlaces de texto y botones con icono.
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    transform 0.35s var(--ease),
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+  white-space: nowrap;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.35s var(--ease);
+  }
+
+  &:hover svg {
+    transform: translateX(3px);
+  }
+
+  &--down:hover svg {
+    transform: translateY(3px);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &--primary {
+    background: var(--pearl);
+    color: var(--bg) !important;
+
+    &:hover {
+      background: var(--champagne);
+    }
+  }
+
+  &--ghost {
+    border-color: var(--line);
+    color: var(--pearl);
+    background: transparent;
+
+    &:hover {
+      background: var(--carbon);
+      border-color: alpha($color-pearl, 0.26);
+    }
+  }
+}
+
+/// Enlace de texto con subrayado que crece (hero → «Contacto»).
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 48px;
+  padding: 0 10px;
+  margin-left: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 999px;
+  background: linear-gradient(var(--champagne), var(--champagne)) no-repeat 10px calc(100% - 13px) /
+    0 1px;
+  transition:
+    color 0.3s,
+    background-size 0.4s var(--ease);
+
+  svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.35s var(--ease);
+  }
+
+  &:hover {
+    color: var(--pearl);
+    background-size: calc(100% - 36px) 1px;
+
+    svg {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+/// Botón con icono de la barra del detalle (volver, anterior, siguiente, cerrar).
+.icon-btn {
+  @include button-reset;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--pearl);
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
+
+  &:hover {
+    background: var(--carbon);
+    border-color: alpha($color-pearl, 0.24);
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}

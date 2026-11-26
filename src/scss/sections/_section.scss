@@ -1,0 +1,44 @@
+@use '../abstracts' as *;
+
+// Estructura común de cada sección: número, título gigante y texto lateral.
+
+.section {
+  padding-top: clamp(110px, 15vh, 170px);
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+
+    @include below(md) {
+      margin-bottom: 32px;
+    }
+  }
+
+  &__num {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--champagne);
+    text-transform: uppercase;
+  }
+
+  &__title {
+    font-size: clamp(60px, 9vw, 132px);
+    margin: 14px 0 0;
+  }
+
+  &__side {
+    max-width: 400px;
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0;
+
+    &--wide {
+      max-width: 520px;
+    }
+  }
+}
