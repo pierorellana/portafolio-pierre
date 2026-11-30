@@ -165,9 +165,9 @@
           <div class="contact__links reveal" style="--d:3">
             <a class="contact-link" href="https://www.linkedin.com/in/pierre-orellana" target="_blank" rel="noopener noreferrer"><span>LinkedIn<small>linkedin.com/in/pierre-orellana</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
             <a class="contact-link" href="https://github.com/pierorellana" target="_blank" rel="noopener noreferrer"><span>GitHub<small>github.com/pierorellana</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-            <!-- CV pendiente: cuando exista el archivo, reemplazar este bloque por
-                 <a class="contact-link" href="assets/cv/NOMBRE.pdf" download>…</a> (ver README, «Integraciones pendientes») -->
-            <div class="contact-link contact-link--off"><span>Currículum (PDF)<small>Enlace de descarga pendiente</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg></div>
+            <!-- El PDF no se versiona en git (ver .gitignore). Si no existe al compilar, el build sustituye este enlace
+                 por el aviso «Enlace de descarga pendiente» (ver scripts/build.mjs y README). -->
+            <a class="contact-link" data-cv href="assets/cv/Curriculum-Vitae-Pierre-Orellana.pdf" download="Curriculum Vitae - Pierre Orellana.pdf"><span>Currículum (PDF)<small>Descargar</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg></a>
           </div>
         </div>
         <footer class="site-footer">

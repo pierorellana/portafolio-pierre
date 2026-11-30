@@ -3,3 +3,10 @@ test-results/
 playwright-report/
 .DS_Store
 *.log
+
+# Salida del build (Netlify lo genera con `npm run build`)
+dist/
+
+# Currículum: se enlaza desde el sitio pero NO se sube al repositorio
+*.pdf
+assets/cv/

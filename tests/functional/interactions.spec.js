@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { mine as site, PROJECTS } from '../helpers/sites.js';
 import { trackProblems } from '../helpers/page.js';
@@ -35,7 +36,7 @@ test.describe('carga', () => {
     await expect(page.locator('.dock__item')).toHaveCount(7);
   });
 
-  test('enlaces externos originales y CV pendiente', async ({ page }) => {
+  test('enlaces externos originales', async ({ page }) => {
     await page.goto(site.url);
     const hrefs = await page
       .locator('a[target="_blank"]')
@@ -48,9 +49,33 @@ test.describe('carga', () => {
       'href',
       'mailto:pierorellanao6@gmail.com'
     );
-    // El CV está pendiente: no debe existir un enlace de descarga inventado.
-    await expect(page.locator('.contact-link--off')).toContainText('Enlace de descarga pendiente');
-    await expect(page.locator('a[download], a[href$=".pdf"]')).toHaveCount(0);
+  });
+
+  test('currículum: enlace de descarga (o aviso si el PDF no está en el build)', async ({
+    page,
+    request
+  }) => {
+    const cvPath = 'assets/cv/Curriculum-Vitae-Pierre-Orellana.pdf';
+    await page.goto(site.url);
+    if (!fs.existsSync(cvPath)) {
+      // Sin PDF (p. ej. repositorio recién clonado) el sitio muestra el aviso original, nunca un enlace roto.
+      await expect(page.locator('.contact-link--off')).toContainText(
+        'Enlace de descarga pendiente'
+      );
+      await expect(page.locator('a[download]')).toHaveCount(0);
+      return;
+    }
+    const link = page.locator('a[data-cv]');
+    await expect(link).toHaveAttribute('href', cvPath);
+    await expect(link).toHaveAttribute('download', 'Curriculum Vitae - Pierre Orellana.pdf');
+    await expect(link).toContainText('Descargar');
+    const response = await request.get(`${site.url}/${cvPath}`);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('application/pdf');
+    expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    // La descarga usa el nombre original del archivo
+    const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+    expect(download.suggestedFilename()).toBe('Curriculum Vitae - Pierre Orellana.pdf');
   });
 });
 

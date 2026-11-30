@@ -65,7 +65,23 @@ export async function settle(page, { scroller = null } = {}) {
 export async function openSite(page, url, { settleScroll = true } = {}) {
   await page.goto(url, { waitUntil: 'load' });
   await freezeLooping(page);
+  await restoreOriginalCvBlock(page);
   if (settleScroll) await settle(page);
+}
+
+/**
+ * La implementación enlaza el currículum (el prototipo lo marcaba «pendiente»). Para que las pruebas de
+ * fidelidad comparen el resto de la página con el prototipo, se restituye aquí el bloque original.
+ * Es la única diferencia intencional de contenido; la prueba funcional verifica el enlace real.
+ */
+async function restoreOriginalCvBlock(page) {
+  await page.evaluate(() => {
+    const link = document.querySelector('a[data-cv]');
+    if (!link) return;
+    link.outerHTML =
+      '<div class="contact-link contact-link--off"><span>Currículum (PDF)<small>Enlace de descarga pendiente</small></span>' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg></div>';
+  });
 }
 
 /** Errores de consola / red recogidos durante la prueba. */

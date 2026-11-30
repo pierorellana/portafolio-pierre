@@ -58,6 +58,21 @@ const scriptTag = '<script type="module" src="src/js/main.js"></script>';
 if (!page.includes(scriptTag) || !page.includes('href="css/main.css"')) {
   throw new Error('index.html: no se encontraron las referencias a css/main.css o src/js/main.js');
 }
+// El currículum no se versiona en git: si no está en assets/cv/, el enlace se sustituye por el aviso original.
+const CV_FILE = 'assets/cv/Curriculum-Vitae-Pierre-Orellana.pdf';
+if (!fs.existsSync(path.join(root, CV_FILE))) {
+  const pending =
+    '<div class="contact-link contact-link--off"><span>Currículum (PDF)<small>Enlace de descarga pendiente</small></span>' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg></div>';
+  const link = /<a [^>]*data-cv[^>]*>[\s\S]*?<\/a>/;
+  if (!link.test(page))
+    throw new Error('index.html: no se encontró el enlace del currículum (data-cv)');
+  page = page.replace(link, pending);
+  console.warn(
+    `\n⚠ Falta ${CV_FILE}: el sitio mostrará «Enlace de descarga pendiente» en lugar del enlace de descarga.`
+  );
+}
+
 page = page
   .replace('href="css/main.css"', `href="css/main.css?v=${hash(css)}"`)
   .replace(scriptTag, `<script defer src="js/main.js?v=${hash(js)}"></script>`)

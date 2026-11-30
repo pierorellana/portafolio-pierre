@@ -56,6 +56,7 @@ Requisitos: **Node.js ≥ 18**. Para las pruebas, una vez: `npx playwright insta
 ```
 
 Los archivos originales (`portafolio-pierre-orellana (1).zip` y `.html`) se conservan intactos en la raíz.
+`dist/` y el PDF del currículum no se versionan (ver `.gitignore`); `netlify.toml` configura el despliegue.
 
 ## Cómo está construido
 
@@ -121,12 +122,11 @@ Se respetan las áreas seguras (`env(safe-area-inset-*)`) y las reglas `hover: h
 
 ## Integraciones pendientes
 
-- **Currículum (PDF).** El prototipo lo marca como «Enlace de descarga pendiente» y no hay archivo en el proyecto, por lo
-  que no se inventó ningún enlace. Para activarlo:
-  1. Copia el PDF a `assets/cv/` (p. ej. `assets/cv/pierre-orellana-cv.pdf`).
-  2. En `index.html`, sección Contacto, reemplaza el bloque `<div class="contact-link contact-link--off">…</div>` por
-     `<a class="contact-link" href="assets/cv/pierre-orellana-cv.pdf" download><span>Currículum (PDF)<small>Descargar</small></span><svg …/></a>`
-     (el comentario HTML junto al bloque indica el lugar exacto).
+- **Currículum (PDF).** El sitio enlaza `assets/cv/Curriculum-Vitae-Pierre-Orellana.pdf` (descarga con el nombre
+  «Curriculum Vitae - Pierre Orellana.pdf»). **El PDF no se sube a git** (`.gitignore`). Si el archivo no existe al
+  compilar (p. ej. un clon nuevo o el build de Netlify desde GitHub), `npm run build` sustituye el enlace por el aviso
+  original «Enlace de descarga pendiente» y lo avisa en consola: nunca se publica un enlace roto.
+  Para que la descarga funcione en producción el PDF debe llegar al despliegue por otra vía (ver «Despliegue en Netlify»).
 - **URL canónica / imagen social.** No se definieron porque no hay dominio de producción. Al publicar, añade
   `<link rel="canonical">`, `og:url` y `og:image` en el `<head>`.
 
