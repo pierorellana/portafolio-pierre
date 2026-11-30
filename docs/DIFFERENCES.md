@@ -61,7 +61,7 @@ Los `@keyframes` conservan **exactamente** los nombres del prototipo (`pulse`, `
 
 El prototipo marcaba el CV como «Enlace de descarga pendiente». La implementación enlaza el PDF aportado (`download` con su nombre
 original). Es la única diferencia intencional de contenido; las pruebas de fidelidad restituyen el bloque original para comparar el resto
-de la página con el prototipo, y una prueba funcional verifica el enlace real. Sin PDF en el build vuelve el aviso original.
+de la página con el prototipo, y una prueba funcional verifica el enlace real. Si el PDF faltara en el build, vuelve el aviso original.
 
 ## 5. CSS y código del prototipo que no se trasladó (sin uso en la versión final)
 

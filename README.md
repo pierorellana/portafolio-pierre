@@ -56,7 +56,7 @@ Requisitos: **Node.js ≥ 18**. Para las pruebas, una vez: `npx playwright insta
 ```
 
 Los archivos originales (`portafolio-pierre-orellana (1).zip` y `.html`) se conservan intactos en la raíz.
-`dist/` y el PDF del currículum no se versionan (ver `.gitignore`); `netlify.toml` configura el despliegue.
+`dist/` no se versiona (Netlify lo genera); `netlify.toml` configura el despliegue.
 
 ## Cómo está construido
 
@@ -122,11 +122,9 @@ Se respetan las áreas seguras (`env(safe-area-inset-*)`) y las reglas `hover: h
 
 ## Integraciones pendientes
 
-- **Currículum (PDF).** El sitio enlaza `assets/cv/Curriculum-Vitae-Pierre-Orellana.pdf` (descarga con el nombre
-  «Curriculum Vitae - Pierre Orellana.pdf»). **El PDF no se sube a git** (`.gitignore`). Si el archivo no existe al
-  compilar (p. ej. un clon nuevo o el build de Netlify desde GitHub), `npm run build` sustituye el enlace por el aviso
-  original «Enlace de descarga pendiente» y lo avisa en consola: nunca se publica un enlace roto.
-  Para que la descarga funcione en producción el PDF debe llegar al despliegue por otra vía (ver «Despliegue en Netlify»).
+- **Currículum (PDF).** Ya está enlazado: `assets/cv/Curriculum-Vitae-Pierre-Orellana.pdf` (se descarga como
+  «Curriculum Vitae - Pierre Orellana.pdf»). Para actualizarlo, reemplaza ese archivo conservando el nombre y haz `git push`.
+  Si algún día falta el PDF al compilar, `npm run build` muestra el aviso original «Enlace de descarga pendiente» en lugar de un enlace roto.
 - **URL canónica / imagen social.** No se definieron porque no hay dominio de producción. Al publicar, añade
   `<link rel="canonical">`, `og:url` y `og:image` en el `<head>`.
 
