@@ -6,5 +6,5 @@ export const SITE = {
   /** Años de experiencia profesional (primera cifra del hero; las otras se derivan del catálogo). */
   yearsOfExperience: 4,
   /** Secciones de la página, en orden de aparición (la primera es el hero). */
-  sectionIds: ['inicio', 'proyectos', 'experiencia', 'stack', 'sobre', 'contacto']
+  sectionIds: ['inicio', 'proyectos', 'experiencia', 'stack', 'metodo', 'sobre', 'contacto']
 };

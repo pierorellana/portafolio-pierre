@@ -24,7 +24,7 @@ const projectTokens = projects.map((project) => {
 });
 
 /** ¿En cuántos proyectos de la galería aparece esta tecnología? */
-function projectsUsing(name) {
+export function projectsUsing(name) {
   const needle = name.toLowerCase().replace(' / ', '/');
   return projectTokens.filter((tokens) =>
     tokens.some((token) => token === needle || token.indexOf(`${needle} `) === 0)

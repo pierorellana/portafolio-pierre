@@ -33,7 +33,7 @@ test.describe('carga', () => {
     await expect(page.locator('.more-grid > .mini-card')).toHaveCount(11);
     await expect(page.locator('.job')).toHaveCount(3);
     await expect(page.locator('.stack-tab')).toHaveCount(5);
-    await expect(page.locator('.dock__item')).toHaveCount(7);
+    await expect(page.locator('.dock__item')).toHaveCount(8);
   });
 
   test('enlaces externos originales', async ({ page }) => {
@@ -85,7 +85,7 @@ test.describe('navegación', () => {
     await page.goto(site.url);
     await expect(page.locator('.dock__item.is-active')).toHaveAttribute('data-dock-link', 'inicio');
 
-    for (const id of ['proyectos', 'experiencia', 'stack', 'sobre', 'contacto']) {
+    for (const id of ['proyectos', 'experiencia', 'stack', 'metodo', 'sobre', 'contacto']) {
       await page.locator(`.dock a[data-dock-link="${id}"]`).click();
       await expect(page.locator('.dock__item.is-active')).toHaveAttribute('data-dock-link', id, {
         timeout: 8000

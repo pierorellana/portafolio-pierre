@@ -8,6 +8,7 @@ import { projects } from './data/projects.js';
 import { initProjects } from './modules/projects.js';
 import { initExperience } from './modules/experience.js';
 import { initStack } from './modules/stack.js';
+import { initMethod } from './modules/method.js';
 import { initGalleries } from './modules/gallery.js';
 import { initProjectDetail } from './modules/modals.js';
 import { initNavigation } from './modules/navigation.js';
@@ -22,6 +23,7 @@ function init() {
     initProjects(),
     initExperience(),
     initStack(),
+    initMethod(),
     galleries.dispose,
     initProjectDetail({ projects, galleries }),
     initNavigation(),

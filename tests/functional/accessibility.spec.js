@@ -136,7 +136,13 @@ test('rendimiento: las imágenes fuera de pantalla son diferidas y cargan al ace
   const loadedBefore = await page.evaluate(
     () => Array.from(document.images).filter((img) => img.complete && img.naturalWidth > 0).length
   );
-  await page.locator('#sobre').scrollIntoViewIfNeeded();
+  // Primera imagen diferida visible que aún no se ha descargado (no depende de la altura de la página).
+  const pending = page
+    .locator('img[loading="lazy"]:visible')
+    .evaluateAll((imgs) => imgs.findIndex((img) => !(img.complete && img.naturalWidth > 0)));
+  const index = await pending;
+  expect(index).toBeGreaterThan(-1);
+  await page.locator('img[loading="lazy"]:visible').nth(index).scrollIntoViewIfNeeded();
   await page.waitForTimeout(800);
   const loadedAfter = await page.evaluate(
     () => Array.from(document.images).filter((img) => img.complete && img.naturalWidth > 0).length
